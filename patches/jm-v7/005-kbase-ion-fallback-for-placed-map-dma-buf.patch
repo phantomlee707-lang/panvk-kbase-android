@@ -61,7 +61,7 @@ index 8322de67327..fc46dcce332 100644
 +         };
 +         if (!ioctl(ion, KBASE_ION_IOC_HEAP_QUERY, &q)) {
 +            for (uint32_t i = 0; i < q.cnt && i < ARRAY_SIZE(heaps); i++) {
-+               if (heaps[i].type == 0 /* ION_HEAP_TYPE_SYSTEM */) {
++               if (heaps[i].type == 0 /* ION_HEAP_TYPE_SYSTEM */ && heaps[i].heap_id < 32) {
 +                  kbase_dev->ion_heap_mask = 1u << heaps[i].heap_id;
 +                  break;
 +               }
